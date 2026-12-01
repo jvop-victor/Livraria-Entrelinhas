@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu Principal — Sistema Literário</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e9a63c' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20'/%3E%3C/svg%3E">
+    <link rel="icon" type="image/png" href="img/icone.png">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="container">
+
+    <div class="topbar">
+        <a href="login.html" class="btn-back">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>
+            Sair
+        </a>
+    </div>
+
+    <div class="page-header">
+        <h1>Entrelinhas Livraria</h1>
+        <!-- "admin" é fixo aqui. Na Fase 2 vira <?php echo $_SESSION['usuario']; ?> -->
+        <p>Olá, <strong>admin</strong>! O que deseja fazer?</p>
+    </div>
+
+    <div class="menu-grid">
+
+        <div class="menu-card">
+            <a href="cadastro_autor.html">
+                <div class="menu-card-icon">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+                </div>
+                <div class="menu-card-title">Gerenciar Autores</div>
+                <div class="menu-card-desc">Cadastre e edite autores</div>
+            </a>
+        </div>
+
+        <div class="menu-card">
+            <a href="cadastro_livro.html">
+                <div class="menu-card-icon">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                </div>
+                <div class="menu-card-title">Cadastrar Livros</div>
+                <div class="menu-card-desc">Adicione livros ao sistema</div>
+            </a>
+        </div>
+
+        <div class="menu-card">
+            <a href="listagem_livros.html">
+                <div class="menu-card-icon">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 6 4 14"/><path d="M12 6v14"/><path d="M8 8v12"/><path d="M4 4v16"/></svg>
+                </div>
+                <div class="menu-card-title">Biblioteca de Livros</div>
+                <div class="menu-card-desc">Visualize e filtre todos os livros</div>
+            </a>
+        </div>
+
+    </div>
+
+</div>
+</body>
+</html>
