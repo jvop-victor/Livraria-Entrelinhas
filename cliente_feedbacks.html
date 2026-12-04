@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meus Feedbacks — Sistema Literário</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e9a63c' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20'/%3E%3C/svg%3E">
+    <link rel="icon" type="image/png" href="img/icone.png">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="perfil.css">
+</head>
+<body>
+<div class="container">
+
+    <div class="page-header-bar">
+        <h2>
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            Meus Feedbacks
+        </h2>
+        <div class="header-actions">
+            <a href="cliente_biblioteca.html" class="btn-back">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+                Biblioteca
+            </a>
+            <a href="menu_cliente.html" class="btn-back">Menu</a>
+        </div>
+    </div>
+
+    <form action="#" method="get">
+        <div class="form-grid">
+            <div class="form-group">
+                <label for="livro">Livro lido</label>
+                <select id="livro" name="livro" required>
+                    <option value="">Selecione o livro</option>
+                    <option value="1">Dom Casmurro</option>
+                    <option value="2">O Hobbit</option>
+                    <option value="3">Memórias Póstumas de Brás Cubas</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label id="nota-label">Sua nota</label>
+                <div class="star-input" role="radiogroup" aria-labelledby="nota-label">
+                    <input type="radio" id="s5" name="nota" value="5"><label for="s5" title="5 estrelas">★</label>
+                    <input type="radio" id="s4" name="nota" value="4"><label for="s4" title="4 estrelas">★</label>
+                    <input type="radio" id="s3" name="nota" value="3"><label for="s3" title="3 estrelas">★</label>
+                    <input type="radio" id="s2" name="nota" value="2"><label for="s2" title="2 estrelas">★</label>
+                    <input type="radio" id="s1" name="nota" value="1"><label for="s1" title="1 estrela">★</label>
+                </div>
+            </div>
+            <div class="form-group full">
+                <label for="comentario">Comentário</label>
+                <textarea id="comentario" name="comentario" placeholder="O que você achou da leitura?"></textarea>
+            </div>
+            <div class="form-actions">
+                <button type="submit" class="btn-primary">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+                    Enviar feedback
+                </button>
+            </div>
+        </div>
+    </form>
+
+    <h3>Feedbacks enviados</h3>
+
+    <div class="review-list">
+
+        <article class="review" style="--cover:#4f7a5a">
+            <div class="mini-cover" aria-hidden="true"></div>
+            <div>
+                <h4>Dom Casmurro</h4>
+                <div class="stars" aria-label="5 de 5 estrelas">★★★★★</div>
+                <p>Capitu me fez reler várias passagens. A dúvida do narrador me prendeu até a última página.</p>
+                <time datetime="2026-11-14">Enviado em 14/11/2026</time>
+                <div class="book-actions">
+                    <a href="#" class="btn-edit">Editar</a>
+                    <a href="#" class="btn-delete">Excluir</a>
+                </div>
+            </div>
+        </article>
+
+        <article class="review" style="--cover:#7a5a2c">
+            <div class="mini-cover" aria-hidden="true"></div>
+            <div>
+                <h4>O Hobbit</h4>
+                <div class="stars" aria-label="4 de 5 estrelas">★★★★<span class="off">★</span></div>
+                <p>Aventura leve e acolhedora. Senti falta de mais detalhes sobre alguns personagens, mas valeu cada capítulo.</p>
+                <time datetime="2026-10-30">Enviado em 30/10/2026</time>
+                <div class="book-actions">
+                    <a href="#" class="btn-edit">Editar</a>
+                    <a href="#" class="btn-delete">Excluir</a>
+                </div>
+            </div>
+        </article>
+
+    </div>
+
+</div>
+</body>
+</html>
