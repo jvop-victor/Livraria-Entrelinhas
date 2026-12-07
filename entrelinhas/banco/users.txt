@@ -1,0 +1,13 @@
+A seguir os usuários de senha 123: (Todos os CPF's desse sistema são fictícios, feitos para os testes)
+Admin:
+529.982.247-25
+
+Cliente Teste:
+111.444.777-35
+
+Cliente 1:
+390.533.447-05
+
+Ignácio:
+805.684.738-33
+Senha: 123456
