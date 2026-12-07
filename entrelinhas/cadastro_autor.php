@@ -1,16 +1,8 @@
 <?php
 /*
  * =============================================
- * ARQUIVO: cadastro_autor.php
  * FUNÇÃO: Cadastro de autores (com foto) — somente administrador
  * =============================================
- *
- * Tabela: autores (id, nome, genero, pais, imagem)
- *
- *   C -> POST sem id         -> INSERT
- *   R -> SELECT ao carregar  -> tabela no final da página
- *   U -> POST com id         -> UPDATE (abre com ?edit_id=X)
- *   D -> POST acao=excluir   -> DELETE (bloqueado se o autor tiver livros)
  */
 include('valida_sessao.php');
 include('conexao.php');

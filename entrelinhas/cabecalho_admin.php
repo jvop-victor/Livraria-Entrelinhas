@@ -1,10 +1,8 @@
 <?php
 /*
  * =============================================
- * ARQUIVO: cabecalho_admin.php
  * FUNÇÃO: Topo das telas do administrador (mesmo layout do site original)
  * =============================================
- * Antes de incluir, a página define $titulo_pagina. Fecha com rodape_admin.php.
  */
 include('head.php');
 ?>

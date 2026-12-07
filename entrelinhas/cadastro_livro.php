@@ -1,19 +1,8 @@
 <?php
 /*
  * =============================================
- * ARQUIVO: cadastro_livro.php
  * FUNÇÃO: Cadastro de livros (preço, estoque e capa) — somente administrador
  * =============================================
- *
- * Tabela: livros
- *   (id, autor_id, titulo, editora, genero, link_pdf, sinopse, imagem_capa, preco, estoque)
- *
- *   C -> POST sem id         -> INSERT
- *   R -> SELECT ao carregar  -> tabela no final da página
- *   U -> POST com id         -> UPDATE (abre com ?edit_id=X)
- *   D -> POST acao=excluir   -> DELETE (bloqueado se o livro já foi vendido)
- *
- * ?autor_id=X abre o formulário com o autor escolhido e mostra só os livros dele.
  */
 include('valida_sessao.php');
 include('conexao.php');

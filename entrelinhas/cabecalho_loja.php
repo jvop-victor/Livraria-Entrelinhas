@@ -1,13 +1,8 @@
 <?php
 /*
  * =============================================
- * ARQUIVO: cabecalho_loja.php
  * FUNÇÃO: Topo da LOJA (área do cliente): logo, busca, menu e carrinho
  * =============================================
- * Antes de incluir, a página define:
- *   $titulo_pagina -> texto da aba do navegador
- *   $pagina_ativa  -> loja | pedidos | carrinho
- * Fecha com rodape_loja.php.
  */
 include('head.php');
 $pagina_ativa = $pagina_ativa ?? '';
