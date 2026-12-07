@@ -1,0 +1,8 @@
+# Pasta de imagens enviadas por usuários: nunca executar código aqui
+<IfModule mod_authz_core.c>
+    <FilesMatch "\.(php|phtml|phar|php[0-9]?|pl|py|cgi|sh)$">
+        Require all denied
+    </FilesMatch>
+</IfModule>
+Options -ExecCGI -Indexes
+RemoveHandler .php .phtml
