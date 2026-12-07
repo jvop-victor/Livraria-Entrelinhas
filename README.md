@@ -1,6 +1,6 @@
 <div align="center">
   <p>
-    <img src="./logo_1.png" alt="Logo Livraria Entrelinhas" height="100">
+    <img src="./entrelinhas/img/logo-claro.png" alt="Logo Livraria Entrelinhas" height="100">
     &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
     <img src="./senai-logo.png" alt="Logo SENAI" height="100">
   </p>
