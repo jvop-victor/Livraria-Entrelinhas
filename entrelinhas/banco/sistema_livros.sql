@@ -1,27 +1,13 @@
 -- =====================================================================
 -- ENTRELINHAS LIVRARIA — BANCO DE DADOS COMPLETO (sistema_livros)
 -- =====================================================================
--- Este arquivo sozinho cria TUDO, na ordem certa:
---   1. Banco de dados (utf8mb4)
---   2. Tabelas: usuarios, autores, livros, pedidos, itens_pedido
---   3. Índices
---   4. Dados de exemplo: 3 usuários, 6 autores, 8 livros e 3 compras
---
--- ATENÇÃO: começa com DROP DATABASE. Apaga e recria o banco inteiro,
--- então todos os dados anteriores serão perdidos.
---
--- Como rodar (XAMPP na porta 3307, sem senha):
---   C:\xampp\mysql\bin\mysql.exe -u root -h 127.0.0.1 -P 3307 --default-character-set=utf8mb4 < banco\sistema_livros_completo.sql
---
--- Conferir depois:
---   C:\xampp\mysql\bin\mysql.exe -u root -h 127.0.0.1 -P 3307 -e "SHOW TABLES FROM sistema_livros;"
+-- Este arquivo sozinho cria o banco completo, na ordem correta.
 -- =====================================================================
 
 
 -- =====================================================================
 -- 1. BANCO DE DADOS
 -- =====================================================================
-DROP DATABASE IF EXISTS sistema_livros;
 
 CREATE DATABASE sistema_livros
     DEFAULT CHARACTER SET utf8mb4
