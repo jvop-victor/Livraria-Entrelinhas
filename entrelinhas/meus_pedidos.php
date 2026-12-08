@@ -1,13 +1,8 @@
 <?php
 /*
  * =============================================
- * ARQUIVO: meus_pedidos.php
  * FUNÇÃO: Histórico de compras do cliente logado
  * =============================================
- *
- * Mostra só os pedidos do próprio usuário (a consulta filtra pelo id que está
- * na sessão, nunca por um valor enviado pelo navegador). Os preços exibidos
- * são os da época da compra (itens_pedido.preco_unitario).
  */
 include('valida_sessao.php');
 include('conexao.php');

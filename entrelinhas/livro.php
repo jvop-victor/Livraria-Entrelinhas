@@ -1,11 +1,8 @@
 <?php
 /*
  * =============================================
- * ARQUIVO: livro.php
  * FUNÇÃO: Página de um livro na loja (capa, sinopse, preço e compra)
  * =============================================
- *
- * ?id=X abre o livro. O cliente escolhe a quantidade e adiciona ao carrinho.
  */
 include('valida_sessao.php');
 include('conexao.php');
@@ -57,7 +54,7 @@ $stmt->close();
 
 $estoque    = (int)$livro['estoque'];
 $no_carrinho = (int)(carrinho()[$id] ?? 0);
-$maximo     = max(1, min($estoque - $no_carrinho, 10)); // quantas ainda cabem no carrinho
+$maximo     = max(1, min($estoque - $no_carrinho, 10));
 
 $titulo_pagina = $livro['titulo'];
 $pagina_ativa  = 'loja';

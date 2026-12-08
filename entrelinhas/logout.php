@@ -1,10 +1,8 @@
 <?php
 /*
  * =============================================
- * ARQUIVO: logout.php
  * FUNÇÃO: Encerrar a sessão do usuário
  * =============================================
- * Apaga também o carrinho, que fica guardado na sessão.
  */
 
 session_start();

@@ -1,15 +1,8 @@
 <?php
 /*
  * =============================================
- * ARQUIVO: listagem_livros.php
  * FUNÇÃO: Biblioteca de livros do ADMIN — listar, filtrar, editar e excluir
  * =============================================
- *
- * Filtros (todos opcionais, combináveis):
- *   - Busca geral (título, autor ou editora)
- *   - Autor, gênero e situação do estoque
- *
- * O cliente não usa esta página: ele vê os livros na loja (loja.php).
  */
 include('valida_sessao.php');
 include('conexao.php');

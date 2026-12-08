@@ -1,15 +1,8 @@
 <?php
 /*
  * =============================================
- * ARQUIVO: compras.php
  * FUNÇÃO: Lista de compras de todos os clientes — somente administrador
  * =============================================
- *
- * Mostra cada pedido com o cliente, os livros comprados e o total.
- * Filtros (opcionais, combináveis): busca (cliente, CPF, livro ou nº do pedido)
- * e período (data inicial e final). Os totais do topo acompanham o filtro.
- *
- * Só leitura: aqui nada é alterado.
  */
 include('valida_sessao.php');
 include('conexao.php');
@@ -44,7 +37,7 @@ if ($f_busca !== '' && preg_match('/^#?\d{1,3}$/', $f_busca)) {
 } elseif ($f_busca !== '') {
     // Procura no nome e no CPF do cliente, no número do pedido e no título dos livros comprados
     $like    = "%" . $f_busca . "%";
-    $digitos = preg_replace('/\D/', '', $f_busca); // permite buscar o CPF só com números
+    $digitos = preg_replace('/\D/', '', $f_busca);
 
     $cond   = "u.nome LIKE ? OR u.cpf LIKE ?";
     $params = [$like, $like];
@@ -58,7 +51,7 @@ if ($f_busca !== '' && preg_match('/^#?\d{1,3}$/', $f_busca)) {
                OR EXISTS (SELECT 1 FROM itens_pedido i
                           JOIN livros l ON l.id = i.livro_id
                           WHERE i.pedido_id = p.id AND l.titulo LIKE ?)";
-    $params[] = intval(ltrim($f_busca, '#')); // permite buscar por "#12" ou "12"
+    $params[] = intval(ltrim($f_busca, '#')); 
     $params[] = $like;
     $types   .= "is";
 
@@ -95,13 +88,13 @@ $stmt->close();
 
 $itens_por_pedido = [];
 $unidades         = 0;
-$faturamento_c    = 0; // em centavos
+$faturamento_c    = 0; 
 foreach ($pedidos as $p) {
     $faturamento_c += centavos($p['total']);
 }
 
 if ($pedidos) {
-    $ids = implode(',', array_map(fn($p) => (int)$p['id'], $pedidos)); // só inteiros: seguro
+    $ids = implode(',', array_map(fn($p) => (int)$p['id'], $pedidos)); 
     $res = $conn->query("SELECT i.pedido_id, i.quantidade, i.preco_unitario, l.titulo
                          FROM itens_pedido i
                          JOIN livros l ON l.id = i.livro_id

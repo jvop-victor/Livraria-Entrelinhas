@@ -1,12 +1,8 @@
 <?php
 /*
  * =============================================
- * ARQUIVO: index.php
  * FUNÇÃO: Menu principal do ADMINISTRADOR
  * =============================================
- *
- * Primeira página do admin após o login. Mostra um resumo da loja e os
- * módulos de gestão. Clientes não usam esta página: são levados à loja.
  */
 include('valida_sessao.php');
 include('conexao.php');

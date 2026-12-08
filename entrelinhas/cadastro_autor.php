@@ -76,7 +76,6 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         $genero = trim($_POST['genero'] ?? '');
         $pais   = trim($_POST['pais'] ?? '');
 
-        // Mantém o que a pessoa digitou caso dê erro (a foto atual continua a mesma)
         $autor = array_merge($autor, [
             'id' => $id ?: '', 'nome' => $nome, 'genero' => $genero, 'pais' => $pais
         ]);
@@ -88,7 +87,6 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             $mensagem = "Algum campo passou do tamanho máximo (nome 100, gênero 50, país 50).";
             $class    = "error";
         } else {
-            // Foto (opcional)
             $imagem = null;
             if (isset($_FILES['foto']) && $_FILES['foto']['error'] !== UPLOAD_ERR_NO_FILE) {
                 [$imagem, $erro_img] = salvar_imagem($_FILES['foto'], 'autores', 400);
@@ -136,7 +134,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                     }
                     redirecionar('cadastro_autor.php', $ok);
                 } catch (mysqli_sql_exception $e) {
-                    if ($imagem) remover_imagem($imagem); // não deixa foto órfã
+                    if ($imagem) remover_imagem($imagem);
                     $mensagem = "Erro: " . $e->getMessage();
                     $class    = "error";
                 }

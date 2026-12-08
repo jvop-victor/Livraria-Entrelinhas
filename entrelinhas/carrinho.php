@@ -1,18 +1,8 @@
 <?php
 /*
  * =============================================
- * ARQUIVO: carrinho.php
  * FUNÇÃO: Carrinho de compras e finalização da compra (área do CLIENTE)
  * =============================================
- *
- * O carrinho fica na SESSÃO (livro_id => quantidade). Nada vai para o banco
- * até o cliente clicar em "Finalizar compra". Aí, numa única TRANSAÇÃO:
- *   1. trava as linhas dos livros (SELECT ... FOR UPDATE)
- *   2. confere o estoque de cada um
- *   3. grava o pedido (tabela pedidos) e seus itens (itens_pedido),
- *      com o preço de AGORA (o preço vem do banco, nunca do navegador)
- *   4. desconta o estoque
- * Se qualquer passo falhar, nada é gravado (ROLLBACK).
  */
 include('valida_sessao.php');
 include('conexao.php');
@@ -30,7 +20,7 @@ function carrinho_itens(mysqli $conn): array
     $carrinho = carrinho();
     if (!$carrinho) return [];
 
-    $ids = array_map('intval', array_keys($carrinho)); // só inteiros: seguro no IN()
+    $ids = array_map('intval', array_keys($carrinho));
     $res = $conn->query("SELECT l.*, a.nome AS autor_nome
                          FROM livros l
                          JOIN autores a ON a.id = l.autor_id
@@ -54,7 +44,7 @@ function finalizar_compra(mysqli $conn, int $usuario_id, array $carrinho): int
         throw new RuntimeException('Seu carrinho está vazio.');
     }
     $ids = array_map('intval', array_keys($carrinho));
-    sort($ids); // sempre na mesma ordem: evita travamento entre compras simultâneas
+    sort($ids);
 
     $conn->begin_transaction();
     try {
@@ -113,7 +103,7 @@ function finalizar_compra(mysqli $conn, int $usuario_id, array $carrinho): int
         return $pedido_id;
 
     } catch (Throwable $e) {
-        $conn->rollback(); // desfaz tudo o que foi gravado até aqui
+        $conn->rollback();
         throw $e;
     }
 }

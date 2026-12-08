@@ -68,7 +68,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                 $stmt->execute();
                 $stmt->close();
 
-                if ($arq) remover_imagem($arq['imagem_capa']); // apaga o arquivo da capa
+                if ($arq) remover_imagem($arq['imagem_capa']);
                 redirecionar($url_lista, 'Livro excluído!');
             }
         } catch (mysqli_sql_exception $e) {
@@ -88,7 +88,6 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         $preco    = preco_valido($_POST['preco'] ?? '');
         $estoque  = filter_var($_POST['estoque'] ?? '', FILTER_VALIDATE_INT);
 
-        // Mantém o que a pessoa digitou caso dê erro (a capa atual continua a mesma)
         $livro = array_merge($livro, [
             'id' => $id ?: '', 'autor_id' => $autor_id ?: '', 'titulo' => $titulo, 'editora' => $editora,
             'genero' => $genero, 'link_pdf' => $previa, 'sinopse' => $sinopse,
@@ -129,7 +128,6 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                 $previa_db = ($previa === '') ? null : $previa;
                 try {
                     if ($id) {
-                        // Guarda a capa antiga para apagar se uma nova foi enviada
                         $q = $conn->prepare("SELECT imagem_capa FROM livros WHERE id = ?");
                         $q->bind_param("i", $id);
                         $q->execute();
@@ -166,7 +164,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                     }
                     redirecionar($url_lista, $ok);
                 } catch (mysqli_sql_exception $e) {
-                    if ($imagem) remover_imagem($imagem); // não deixa capa órfã
+                    if ($imagem) remover_imagem($imagem);
                     $mensagem = ($e->getCode() == 1452)
                         ? "O autor escolhido não existe mais. Recarregue a página."
                         : "Erro: " . $e->getMessage();
@@ -187,7 +185,6 @@ foreach ($autores as $a) {
     if ((int)$a['id'] === $filtro_autor) $nome_filtro = $a['nome'];
 }
 
-// Com ?autor_id mostra os livros dele; sem filtro, os 10 últimos cadastrados
 $sql = "SELECT l.*, a.nome AS autor_nome
         FROM livros l
         JOIN autores a ON a.id = l.autor_id"

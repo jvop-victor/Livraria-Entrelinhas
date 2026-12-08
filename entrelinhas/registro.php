@@ -1,14 +1,8 @@
 <?php
 /*
  * =============================================
- * ARQUIVO: registro.php
  * FUNÇÃO: Cadastro de novos clientes (perfil "cliente"), identificados pelo CPF
  * =============================================
- *
- * Qualquer pessoa pode criar uma conta de CLIENTE. O CPF é conferido pelos
- * dígitos verificadores (cpf_valido) e é único: cada CPF tem uma só conta.
- * Contas de administrador só são criadas direto no banco (veja
- * banco/sistema_livros_completo.sql), para que ninguém se torne admin pelo site.
  */
 
 session_start();

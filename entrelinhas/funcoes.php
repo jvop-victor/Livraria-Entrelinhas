@@ -4,11 +4,6 @@
  * ARQUIVO: funcoes.php
  * FUNÇÃO: Funções usadas por várias páginas
  * =============================================
- *
- * Fica num lugar só para não repetir código: se precisar corrigir algo,
- * corrige uma vez e vale para o sistema inteiro.
- *
- * Inclua DEPOIS de valida_sessao.php (precisa da sessão ativa).
  */
 
 // -----------------------------------------------
@@ -71,11 +66,6 @@ function pagina_inicial(): string
 }
 
 // Chamar no topo de TODA página protegida, logo depois dos includes.
-//  1. Relê o usuário no banco a cada página: se ele foi apagado ou mudou de
-//     perfil, a mudança vale na hora (não espera um novo login).
-//  2. Se a página exige uma permissão e o perfil não a tem, volta ao início.
-// A checagem é feita no servidor: esconder um botão não basta, porque alguém
-// poderia enviar a requisição manualmente.
 function exigir_permissao(mysqli $conn, ?string $permissao = null): void
 {
     $id   = (int)($_SESSION['usuario_id'] ?? 0);
@@ -317,7 +307,6 @@ function capa_html(array $livro): string
 // -----------------------------------------------
 // CPF (o CPF é o login do site)
 // -----------------------------------------------
-// Mesmas funções do Arboriza SP.
 function cpf_digitos(string $cpf): string
 {
     return preg_replace('/\D/', '', $cpf);

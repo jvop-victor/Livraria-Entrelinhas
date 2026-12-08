@@ -1,7 +1,6 @@
 <?php
 /*
  * =============================================
- * ARQUIVO: login.php
  * FUNÇÃO: Autenticar o usuário (admin ou cliente) pelo CPF
  * =============================================
  *
@@ -9,13 +8,6 @@
  * guardamos só os números e comparamos com o formato salvo no banco
  * (000.000.000-00).
  *
- * Fluxo:
- * 1. Já logado -> vai para a página inicial do seu perfil
- * 2. Enviou o formulário (POST) -> valida CPF e senha
- * 3. Login ok -> salva a sessão e vai para a página inicial do perfil
- *      admin   -> index.php (painel)
- *      cliente -> loja.php  (vitrine)
- * 4. Login falhou -> mostra mensagem de erro
  */
 
 session_start();
@@ -63,7 +55,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             $_SESSION['usuario_id'] = $user['id'];
             $_SESSION['cpf']        = $user['cpf'];
             $_SESSION['nome']       = $user['nome'];
-            $_SESSION['perfil']     = $user['perfil']; // admin ou cliente
+            $_SESSION['perfil']     = $user['perfil'];
             header('Location: ' . pagina_inicial());
             exit();
         }

@@ -1,17 +1,8 @@
 <?php
 /*
  * =============================================
- * ARQUIVO: loja.php
  * FUNÇÃO: Vitrine da livraria (área do CLIENTE)
  * =============================================
- *
- * O cliente vê os livros cadastrados em "prateleiras" de cards, filtra por
- * gênero, busca por título/autor/editora, ordena por preço e adiciona ao
- * carrinho. A finalização da compra é em carrinho.php.
- *
- *   ?busca=...   texto procurado em título, autor e editora
- *   ?genero=...  um gênero
- *   ?ordem=...   recentes | titulo | menor | maior
  */
 include('valida_sessao.php');
 include('conexao.php');

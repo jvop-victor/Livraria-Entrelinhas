@@ -1,16 +1,12 @@
 <?php
 /*
  * =============================================
- * ARQUIVO: conexao.php
  * FUNÇÃO: Conectar o PHP ao banco de dados MySQL
  * =============================================
- *
- * Incluído em todas as páginas que acessam o banco.
- * Cria a variável $conn usada nas consultas SQL.
  */
 
 // --- Configurações do banco de dados ---
-// XAMPP deste projeto: porta 3307, usuário root, sem senha.
+// neste projeto: porta 3306, usuário root, com senha.
 // Use 127.0.0.1 (e não "localhost") para o PHP respeitar a porta.
 $servername = "127.0.0.1";
 $username   = "root";
@@ -38,7 +34,6 @@ try {
 // A tela de login define PERMITE_SEM_BANCO para ainda mostrar o formulário
 // junto com o aviso de erro.
 if ($conn === null && !defined('PERMITE_SEM_BANCO')) {
-    // Em produção, nunca exiba detalhes técnicos para o usuário!
     die("Falha na conexão com o banco: " . htmlspecialchars($erro_conexao));
 }
 
